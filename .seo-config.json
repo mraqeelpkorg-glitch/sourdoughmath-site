@@ -1,0 +1,24 @@
+{
+  "project_name": "SourdoughCraftMath — Precision Sourdough Hydration, Baker's Percentage & Starter Suite",
+  "canonical_origin": "https://sourdoughmath.pages.dev",
+  "knowledge_base_path": "/Users/computertrend/Downloads/google-seo-agent-operating-system",
+  "technical_profile": {
+    "rendering_architecture": "SSG",
+    "primary_language": "en-US",
+    "trailing_slash": true,
+    "sitemap_url": "https://sourdoughmath.pages.dev/sitemap.xml",
+    "robots_txt_url": "https://sourdoughmath.pages.dev/robots.txt"
+  },
+  "governance": {
+    "evidence_standard": "STRICT_GOOGLE_DOCUMENTED",
+    "required_gates": [
+      "pre-development",
+      "pre-publishing",
+      "post-launch"
+    ]
+  },
+  "search_console": {
+    "property_type": "URL-prefix",
+    "property_id": "https://sourdoughmath.pages.dev/"
+  }
+}

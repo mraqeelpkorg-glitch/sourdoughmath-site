@@ -1,0 +1,53 @@
+name: Daily Refresh & SEO Indexing Sync
+
+on:
+  schedule:
+    - cron: "0 3 * * *"   # Runs daily at 03:00 UTC (08:00 AM PKT)
+  workflow_dispatch:      # Allows manual trigger from GitHub UI
+  push:
+    branches:
+      - main
+    paths:
+      - "build.py"
+      - "tests/**"
+      - "content-briefs/**"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-sync:
+    name: Build, Gate Test & Sitemap State Sync
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python 3.11 Runtime
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Execute SSG Build Engine
+        run: |
+          python3 build.py
+
+      - name: Execute SEO Quality Gate Tests
+        run: |
+          python3 tests/test_seo_gates.py
+
+      - name: Commit Truthful Sitemap State
+        run: |
+          git config user.name "SourdoughCraftMath Autonomous Sync Agent"
+          git config user.email "sync@sourdoughmath.com"
+          git add sitemap-state.json indexnow-key.txt
+          if git diff --cached --quiet; then
+            echo "✓ sitemap-state.json is already identical to remote — zero fake lastmod updates."
+          else
+            git commit -m "chore(seo): automated truthful sitemap & indexnow sync [skip ci]"
+            git pull --rebase origin main
+            git push origin main
+          fi
